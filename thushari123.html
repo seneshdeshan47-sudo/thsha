@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thushari Bags - Complete Pro Store</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;700&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root { 
+            --primary: #e67e22; 
+            --bg: #f8f9fa; 
+            --text: #2c3e50; 
+            --danger: #e74c3c; 
+            --success: #27ae60;
+            --shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        body { 
+            font-family: 'Noto Sans Sinhala', 'Poppins', sans-serif; 
+            margin: 0; 
+            background: var(--bg); 
+            overflow-x: hidden; 
+            color: var(--text); 
+            line-height: 1.6;
+        }
+
+        /* Welcome Overlay */
+        #welcome-overlay { 
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%; 
+            background: linear-gradient(135deg, #fff 0%, #f0f0f0 100%); 
+            z-index: 9999; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            flex-direction: column;
+        }
+        .welcome-text { 
+            font-size: 3rem; 
+            font-weight: 700; 
+            color: var(--primary); 
+            animation: welcomeAnim 2.5s forwards; 
+            letter-spacing: 8px; 
+            text-transform: uppercase;
+            background: linear-gradient(45deg, var(--primary), #d35400);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .welcome-subtitle {
+            font-size: 1.2rem;
+            color: #7f8c8d;
+            margin-top: 20px;
+            opacity: 0;
+            animation: fadeInUp 1s 1s forwards;
+        }
+        @keyframes welcomeAnim { 
+            0% { opacity:0; transform:scale(0.5) translateY(20px); } 
+            50% { opacity:1; transform:scale(1.05) translateY(0); } 
+            100% { opacity:0; transform:scale(1) translateY(-20px); } 
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Header & Top Nav */
+        header { 
+            background: #fff; 
+            padding: 15px; 
+            text-align: center; 
+            border-bottom: 3px solid var(--primary); 
+            position: sticky; 
+            top:0; 
+            z-index:100; 
+            box-shadow: var(--shadow); 
+        }
+        header h2 {
+            margin: 0;
+            color: var(--primary);
+            font-size: 1.8rem;
+            letter-spacing: 1px;
+        }
+        .top-nav { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            padding: 10px 20px; 
+            background: #fff; 
+            height: 50px; 
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .orders-btn { 
+            background: var(--primary); 
+            color: white; 
+            border: none; 
+            padding: 8px 16px; 
+            border-radius: 25px; 
+            font-weight: bold; 
+            cursor: pointer; 
+            display: none; 
+            font-size: 13px; 
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 5px rgba(230, 126, 34, 0.3);
+        }
+        .orders-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(230, 126, 34, 0.4);
+        }
+        .lang-btn { 
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); 
+            border: none; 
+            padding: 8px 15px; 
+            border-radius: 20px; 
+            cursor: pointer; 
+            font-size: 12px; 
+            font-weight: bold; 
+            transition: all 0.3s ease;
+        }
+        .lang-btn:hover {
+            transform: scale(1.05);
+            background: linear-gradient(135deg, #e67e22 0%, #d35400 100%);
+            color: white;
+        }
+
+        /* Pages & Transitions */
+        .page { 
+            display: none; 
+            min-height: 100vh; 
+            padding-bottom: 100px; 
+            animation: fadeIn 0.5s ease-out; 
+        }
+        .active { 
+            display: flex; 
+            flex-direction: column; 
+        }
+        @keyframes fadeIn { 
+            from { opacity: 0; transform: translateY(10px); } 
+            to { opacity: 1; transform: translateY(0); } 
+        }
+
+        /* Product Cards */
+        .grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); 
+            gap: 20px; 
+            padding: 20px; 
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .card { 
+            background: white; 
+            border-radius: 16px; 
+            overflow: hidden; 
+            box-shadow: var(--shadow); 
+            text-align: center; 
+            padding-bottom: 15px; 
+            position: relative; 
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        .card img { 
+            width: 100%; 
+            height: 200px; 
+            object-fit: cover; 
+            transition: transform 0.3s ease;
+        }
+        .card:hover img {
+            transform: scale(1.05);
+        }
+        .price { 
+            color: var(--primary); 
+            font-weight: bold; 
+            font-size: 1.3em; 
+            display: block; 
+            margin: 10px 0; 
+        }
+        .order-now-btn { 
+            background: linear-gradient(135deg, var(--primary) 0%, #d35400 100%); 
+            color: white; 
+            border: none; 
+            padding: 10px 20px; 
+            border-radius: 25px; 
+            cursor: pointer; 
+            font-size: 13px; 
+            font-weight: bold; 
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .order-now-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(230, 126, 34, 0.4);
+        }
+        .order-now-btn:active { 
+            transform: scale(0.95); 
+        }
+
+        /* Forms & Admin Boxes */
+        .container { 
+            background: white; 
+            margin: 20px auto; 
+            padding: 25px; 
+            border-radius: 20px; 
+            box-shadow: var(--shadow); 
+            max-width: 500px;
+            width: 90%;
+        }
+        .container h3 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+        input, textarea { 
+            width: 100%; 
+            padding: 14px; 
+            margin: 10px 0; 
+            border: 2px solid #eee; 
+            border-radius: 12px; 
+            box-sizing: border-box; 
+            font-family: inherit; 
+            font-size: 14px;
+            transition: border-color 0.3s ease;
+        }
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        .btn { 
+            background: linear-gradient(135deg, var(--primary) 0%, #d35400 100%); 
+            color: white; 
+            border: none; 
+            padding: 14px; 
+            width: 100%; 
+            border-radius: 12px; 
+            cursor: pointer; 
+            font-weight: bold; 
+            font-size: 16px; 
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 10px;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(230, 126, 34, 0.4);
+        }
+        .btn-secondary {
+            background: linear-gradient(135deg, #95a5a6 0%, #7f8c8d 100%);
+        }
+        .btn-secondary:hover {
+            box-shadow: 0 5px 15px rgba(149, 165, 166, 0.4);
+        }
+        .del-btn { 
+            background: linear-gradient(135deg, var(--danger) 0%, #c0392b 100%); 
+            color: white; 
+            border: none; 
+            padding: 8px; 
+            border-radius: 8px; 
+            cursor: pointer; 
+            font-size: 12px; 
+            margin-top: 8px; 
+            width: 90%; 
+            transition: all 0.3s ease;
+        }
+        .del-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* Password Wrapper */
+        .pass-wrap { 
+            position: relative; 
+            width: 100%; 
+        }
+        .eye-btn { 
+            position: absolute; 
+            right: 15px; 
+            top: 50%; 
+            transform: translateY(-50%); 
+            background: none; 
+            border: none; 
+            cursor: pointer; 
+            font-size: 20px; 
+            color: #777; 
+            transition: color 0.3s ease;
+        }
+        .eye-btn:hover {
+            color: var(--primary);
+        }
+
+        /* Order Lists */
+        .order-history-item { 
+            border-left: 5px solid var(--primary); 
+            background: #fff; 
+            padding: 15px; 
+            margin-bottom: 15px; 
+            border-radius: 12px; 
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08); 
+            text-align: left; 
+            transition: transform 0.2s ease;
+        }
+        .order-history-item:hover {
+            transform: translateX(5px);
+        }
+        .order-history-item strong {
+            color: var(--primary);
+            font-size: 1.1em;
+        }
+
+        /* Phone link for calling */
+        .phone-link {
+            color: var(--success);
+            text-decoration: none;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+        .phone-link:hover {
+            color: #229954;
+            text-decoration: underline;
+        }
+
+        /* Bottom Navigation */
+        nav { 
+            position: fixed; 
+            bottom: 0; 
+            width: 100%; 
+            background: white; 
+            display: flex; 
+            justify-content: space-around; 
+            padding: 12px 0; 
+            border-top: 1px solid #eee; 
+            z-index: 1000; 
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+        }
+        .nav-item { 
+            text-align: center; 
+            cursor: pointer; 
+            color: #95a5a6; 
+            font-size: 12px; 
+            flex: 1; 
+            transition: all 0.3s ease;
+            padding: 5px;
+        }
+        .nav-item:hover {
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+        .active-nav { 
+            color: var(--primary); 
+            font-weight: bold; 
+            transform: translateY(-3px);
+        }
+        .nav-item div:first-child {
+            font-size: 24px;
+            margin-bottom: 4px;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #95a5a6;
+        }
+        .empty-state-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+            opacity: 0.5;
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px;
+                padding: 15px;
+            }
+            .welcome-text {
+                font-size: 2rem;
+                letter-spacing: 4px;
+            }
+            header h2 {
+                font-size: 1.5rem;
+            }
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--success);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            z-index: 10000;
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+            font-weight: 500;
+        }
+        .toast.show {
+            transform: translateX(0);
+        }
+        .toast.error {
+            background: var(--danger);
+        }
+
+        /* Error message for admin */
+        .error-msg {
+            color: var(--danger);
+            text-align: center;
+            margin-top: 10px;
+            font-size: 14px;
+            display: none;
+        }
+
+        /* Help Button - Below My Orders */
+        .help-btn {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 15px;
+            cursor: pointer;
+            font-size: 11px;
+            font-weight: bold;
+            margin-top: 5px;
+            transition: all 0.3s ease;
+            display: block;
+        }
+        .help-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 10px rgba(52, 152, 219, 0.4);
+        }
+
+        /* Help Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 9998;
+            display: none;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-overlay.show {
+            display: flex;
+        }
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            max-width: 400px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            animation: modalPop 0.3s ease;
+        }
+        @keyframes modalPop {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        .modal-content h3 {
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        .password-display {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            font-family: monospace;
+            font-size: 18px;
+            color: var(--text);
+            margin: 20px 0;
+            border: 2px dashed var(--primary);
+            word-break: break-all;
+        }
+        .close-modal {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div id="welcome-overlay">
+    <div class="welcome-text">WELCOME</div>
+    <div class="welcome-subtitle">Thushari Bags Store</div>
+</div>
+
+<div class="top-nav">
+    <button class="lang-btn" onclick="toggleLang()" id="langBtn">English</button>
+    <div style="display: flex; flex-direction: column; align-items: flex-end;">
+        <button id="topOrdersBtn" class="orders-btn" onclick="showPage('ordersPage')" data-i18n="myOrders">My Orders</button>
+        <button id="helpBtn" class="help-btn" onclick="showHelp()">❓ Help</button>
+    </div>
+</div>
+
+<div id="homePage" class="page active">
+    <header>
+        <h2>Thushari Bags</h2>
+        <div id="userLabel"></div>
+    </header>
+    <div class="grid" id="productDisplay"></div>
+</div>
+
+<div id="ordersPage" class="page">
+    <header><h2 data-i18n="myOrders">My Orders</h2></header>
+    <div class="container" id="userOrderHistory"></div>
+    <div style="padding: 20px; text-align: center;">
+        <button class="btn btn-secondary" onclick="showPage('homePage')" data-i18n="backToShop">Back to Shop</button>
+    </div>
+</div>
+
+<div id="loginPage" class="page">
+    <header><h2 data-i18n="loginTitle">Login</h2></header>
+    <div class="container" id="loginForm">
+        <input type="text" id="uName" data-i18n-ph="phName" placeholder="නම">
+        <input type="tel" id="uPhone" data-i18n-ph="phPhone" placeholder="දුරකථනය">
+        <textarea id="uAddr" data-i18n-ph="phAddr" placeholder="ලිපිනය" rows="3"></textarea>
+        <button class="btn" onclick="userLogin()" data-i18n="loginBtn">Login</button>
+    </div>
+    <div id="profileInfo" class="container" style="display:none; text-align:center;">
+        <div style="font-size: 48px; margin-bottom: 15px;">👤</div>
+        <h3 id="welcomeUser" style="color: var(--primary); margin-bottom: 10px;"></h3>
+        <p id="userDetails" style="color: #7f8c8d; margin-bottom: 20px;"></p>
+        <button class="btn btn-secondary" onclick="userLogout()" data-i18n="logout">Logout</button>
+    </div>
+</div>
+
+<div id="adminAuthPage" class="page">
+    <header><h2 data-i18n="adminAuth">Admin Login</h2></header>
+    <div class="container">
+        <div class="pass-wrap">
+            <input type="password" id="adminPass" placeholder="Admin Password">
+            <button class="eye-btn" onclick="toggleAdminPass()">👁️</button>
+        </div>
+        <button class="btn" onclick="checkAdminPass()" data-i18n="loginBtn">Login</button>
+        <div id="adminError" class="error-msg">Wrong password! Access denied.</div>
+    </div>
+</div>
+
+<div id="adminPage" class="page">
+    <header><h2>Admin Panel</h2></header>
+    
+    <div class="container">
+        <h3 data-i18n="addPost">Add New Post</h3>
+        <input type="file" id="pImgFile" accept="image/*" style="padding: 10px; border: 2px dashed #ddd; background: #fafafa;">
+        <input type="number" id="pPrice" placeholder="Price (Rs.)" min="0">
+        <textarea id="pDesc" placeholder="Description (Small details)" rows="3"></textarea>
+        <button class="btn" onclick="addPost()">Upload Now</button>
+    </div>
+    
+    <div class="container">
+        <h3 data-i18n="managePosts">Manage Posts</h3>
+        <div class="grid" id="adminProductManage" style="padding:0;"></div>
+    </div>
+
+    <div class="container">
+        <h3 data-i18n="orders">All Customer Orders</h3>
+        <div id="allOrdersList"></div>
+    </div>
+    
+    <div style="padding: 20px; text-align: center;">
+        <button class="btn btn-secondary" style="width: 90%; max-width: 500px;" onclick="adminLogout()">Admin Logout</button>
+    </div>
+</div>
+
+<nav>
+    <div class="nav-item active-nav" onclick="showPage('homePage')" id="navHome">
+        <div>🏠</div>
+        <span data-i18n="home">Home</span>
+    </div>
+    <div class="nav-item" onclick="showPage('loginPage')" id="navLogin">
+        <div>👤</div>
+        <span data-i18n="login">Login</span>
+    </div>
+    <div class="nav-item" onclick="handleAdminNav()" id="navAdmin">
+        <div>🔒</div>
+        <span data-i18n="admin">Admin</span>
+    </div>
+</nav>
+
+<!-- Help Modal -->
+<div id="helpModal" class="modal-overlay" onclick="closeHelp(event)">
+    <div class="modal-content" onclick="event.stopPropagation()">
+        <h3>🔐 Admin Password</h3>
+        <p>Your admin password is:</p>
+        <div class="password-display">thushari123@123</div>
+        <p style="color: #7f8c8d; font-size: 12px; margin-bottom: 20px;">Keep this password secure!</p>
+        <button class="close-modal" onclick="closeHelp()">Close</button>
+    </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+    let currentLang = 'si';
+    let currentUser = JSON.parse(localStorage.getItem('loggedUser')) || null;
+    let isAdmin = false;
+
+    const dict = {
+        si: {
+            home: "මුල", 
+            login: "Login", 
+            admin: "Admin", 
+            loginTitle: "පාරිභෝගික පිවිසුම", 
+            adminAuth: "ඇඩ්මින් අවසරය", 
+            phName: "ඔබේ නම", 
+            phPhone: "දුරකථන අංකය", 
+            phAddr: "ලිපිනය", 
+            loginBtn: "ඇතුළු වන්න", 
+            addPost: "අලුත් පෝස්ට් එකක්",
+            myOrders: "මගේ ඇණවුම්", 
+            logout: "Logout වන්න", 
+            managePosts: "පෝස්ට් කළමනාකරණය",
+            orders: "සියලුම ඇණවුම්",
+            backToShop: "තවත් බලන්න",
+            noOrders: "ඇණවුම් නැත",
+            orderSuccess: "ඇණවුම සාර්ථකයි! My Orders පරීක්ෂා කරන්න.",
+            loginRequired: "ඇණවුම් කිරීමට කරුණාකර Login වන්න.",
+            fillRequired: "කරුණාකර නම සහ දුරකථන අංකය පුරවන්න.",
+            wrongPassword: "ඇඩ්මින් මුරපදය වැරදිය!",
+            deleteConfirm: "මෙම පෝස්ට් ඉවත් කරන්නද?",
+            uploadSuccess: "පෝස්ට් එක සාර්ථකව එකතු විය!"
+        },
+        en: {
+            home: "Home", 
+            login: "Login", 
+            admin: "Admin", 
+            loginTitle: "Customer Login", 
+            adminAuth: "Admin Security", 
+            phName: "Your Name", 
+            phPhone: "Phone Number", 
+            phAddr: "Address", 
+            loginBtn: "Login Now", 
+            addPost: "Add New Post",
+            myOrders: "My Orders", 
+            logout: "Logout", 
+            managePosts: "Manage Posts",
+            orders: "All Orders",
+            backToShop: "Back to Shop",
+            noOrders: "No orders found",
+            orderSuccess: "Order Placed! Check 'My Orders' section.",
+            loginRequired: "Please login to place an order.",
+            fillRequired: "Please fill your name and phone.",
+            wrongPassword: "Wrong Admin Password!",
+            deleteConfirm: "Delete this post?",
+            uploadSuccess: "Post added successfully!"
+        }
+    };
+
+    window.onload = () => {
+        setTimeout(() => {
+            document.getElementById('welcome-overlay').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('welcome-overlay').style.display = 'none';
+            }, 500);
+        }, 2000);
+        translate();
+        updateUserUI();
+        loadPosts();
+    };
+
+    function showToast(message, isError = false) {
+        const toast = document.getElementById('toast');
+        toast.textContent = message;
+        toast.className = 'toast' + (isError ? ' error' : '');
+        toast.classList.add('show');
+        setTimeout(() => {
+            toast.classList.remove('show');
+        }, 3000);
+    }
+
+    function toggleLang() {
+        currentLang = currentLang === 'si' ? 'en' : 'si';
+        document.getElementById('langBtn').innerText = currentLang === 'si' ? 'English' : 'සිංහල';
+        translate();
+    }
+
+    function translate() {
+        const t = dict[currentLang];
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+            const key = el.getAttribute('data-i18n');
+            if (t[key]) el.innerText = t[key];
+        });
+        document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+            const key = el.getAttribute('data-i18n-ph');
+            if (t[key]) el.placeholder = t[key];
+        });
+        loadPosts();
+        if (document.getElementById('ordersPage').classList.contains('active')) {
+            loadUserHistory();
+        }
+    }
+
+    function toggleAdminPass() {
+        const p = document.getElementById('adminPass');
+        p.type = p.type === 'password' ? 'text' : 'password';
+    }
+
+    function showPage(id) {
+        // Hide admin page if not authenticated
+        if (id === 'adminPage' && !isAdmin) {
+            id = 'adminAuthPage';
+        }
+        
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active-nav'));
+        
+        if(id === 'homePage') document.getElementById('navHome').classList.add('active-nav');
+        if(id === 'loginPage') document.getElementById('navLogin').classList.add('active-nav');
+        if(id === 'adminAuthPage') document.getElementById('navAdmin').classList.add('active-nav');
+        if(id === 'adminPage') document.getElementById('navAdmin').classList.add('active-nav');
+        
+        if(id === 'ordersPage') loadUserHistory();
+        if(id === 'adminPage') {
+            loadAdminManagePosts();
+            loadAdminData();
+        }
+        
+        // Clear error message when leaving admin auth page
+        if (id !== 'adminAuthPage') {
+            document.getElementById('adminError').style.display = 'none';
+        }
+        
+        window.scrollTo(0, 0);
+    }
+
+    // --- Customer Logic ---
+    function userLogin() {
+        const name = document.getElementById('uName').value.trim();
+        const phone = document.getElementById('uPhone').value.trim();
+        const addr = document.getElementById('uAddr').value.trim();
+        
+        if(!name || !phone) {
+            showToast(dict[currentLang].fillRequired, true);
+            return;
+        }
+        
+        currentUser = { name, phone, addr };
+        localStorage.setItem('loggedUser', JSON.stringify(currentUser));
+        updateUserUI();
+        showToast('Welcome, ' + name + '!');
+        showPage('homePage');
+    }
+
+    function updateUserUI() {
+        const topBtn = document.getElementById('topOrdersBtn');
+        const loginForm = document.getElementById('loginForm');
+        const profileInfo = document.getElementById('profileInfo');
+        const userLabel = document.getElementById('userLabel');
+        const navLogin = document.getElementById('navLogin');
+        const helpBtn = document.getElementById('helpBtn');
+        
+        if(currentUser) {
+            topBtn.style.display = 'block';
+            loginForm.style.display = 'none';
+            profileInfo.style.display = 'block';
+            document.getElementById('welcomeUser').innerText = currentUser.name;
+            document.getElementById('userDetails').innerText = currentUser.phone + (currentUser.addr ? ' | ' + currentUser.addr : '');
+            userLabel.innerHTML = `<small style="color:var(--success); font-weight: bold;">● Active</small>`;
+            navLogin.querySelector('span').innerText = 'Profile';
+            navLogin.querySelector('div').innerText = '👤';
+        } else {
+            topBtn.style.display = 'none';
+            loginForm.style.display = 'block';
+            profileInfo.style.display = 'none';
+            userLabel.innerHTML = "";
+            navLogin.querySelector('span').innerText = dict[currentLang].login;
+            navLogin.querySelector('div').innerText = '🔑';
+        }
+        
+        // Show help button only for admin
+        helpBtn.style.display = isAdmin ? 'block' : 'none';
+    }
+
+    function userLogout() {
+        localStorage.removeItem('loggedUser');
+        currentUser = null;
+        showToast('Logged out successfully');
+        setTimeout(() => location.reload(), 1000);
+    }
+
+    // --- Product & Ordering ---
+    function loadPosts() {
+        const container = document.getElementById('productDisplay');
+        const posts = JSON.parse(localStorage.getItem('bagPosts')) || [];
+        
+        if (posts.length === 0) {
+            container.innerHTML = `
+                <div class="empty-state" style="grid-column: 1/-1;">
+                    <div class="empty-state-icon">🛍️</div>
+                    <p>No products available yet</p>
+                </div>
+            `;
+            return;
+        }
+        
+        container.innerHTML = posts.map((p, idx) => `
+            <div class="card">
+                <img src="${p.img}" alt="${p.desc}" loading="lazy">
+                <div style="padding:15px">
+                    <small style="color: #7f8c8d; display: block; margin-bottom: 5px;">${p.desc || 'No description'}</small>
+                    <span class="price">Rs. ${p.price}</span>
+                    <button class="order-now-btn" onclick="placeOrder(${idx})">Order Now</button>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function placeOrder(idx) {
+        if(!currentUser) {
+            showToast(dict[currentLang].loginRequired, true);
+            showPage('loginPage');
+            return;
+        }
+        
+        const posts = JSON.parse(localStorage.getItem('bagPosts')) || [];
+        if (!posts[idx]) return;
+        
+        const bag = posts[idx];
+        let orders = JSON.parse(localStorage.getItem('bagOrders')) || [];
+        
+        orders.push({ 
+            ...bag, 
+            customer: currentUser.name, 
+            phone: currentUser.phone, 
+            addr: currentUser.addr, 
+            date: new Date().toLocaleString(),
+            id: Date.now()
+        });
+        
+        localStorage.setItem('bagOrders', JSON.stringify(orders));
+        showToast(dict[currentLang].orderSuccess);
+    }
+
+    function loadUserHistory() {
+        const historyDiv = document.getElementById('userOrderHistory');
+        const allOrders = JSON.parse(localStorage.getItem('bagOrders')) || [];
+        const myOrders = allOrders.filter(o => o.phone === currentUser?.phone);
+        
+        if (myOrders.length === 0) {
+            historyDiv.innerHTML = `
+                <div class="empty-state">
+                    <div class="empty-state-icon">📦</div>
+                    <p>${dict[currentLang].noOrders}</p>
+                </div>
+            `;
+            return;
+        }
+        
+        historyDiv.innerHTML = myOrders.map(o => `
+            <div class="order-history-item">
+                <strong>${o.desc || 'Unknown Item'}</strong><br>
+                <span style="color: var(--primary); font-weight: bold;">Rs.${o.price}</span><br>
+                <small style="color: #95a5a6;">${o.date}</small>
+            </div>
+        `).join('');
+    }
+
+    // --- Admin Logic ---
+    function handleAdminNav() {
+        if (isAdmin) {
+            showPage('adminPage');
+        } else {
+            showPage('adminAuthPage');
+        }
+    }
+
+    function checkAdminPass() {
+        const errorDiv = document.getElementById('adminError');
+        if(document.getElementById('adminPass').value === 'thushari123@123') {
+            isAdmin = true;
+            document.getElementById('adminPass').value = '';
+            errorDiv.style.display = 'none';
+            showToast('Admin access granted!');
+            updateUserUI(); // Show help button
+            showPage('adminPage');
+            loadAdminData();
+        } else {
+            errorDiv.style.display = 'block';
+            showToast(dict[currentLang].wrongPassword, true);
+        }
+    }
+
+    function adminLogout() {
+        isAdmin = false;
+        updateUserUI(); // Hide help button
+        showToast('Admin logged out');
+        showPage('homePage');
+    }
+
+    // --- Help Modal ---
+    function showHelp() {
+        if (!isAdmin) {
+            showToast('Admin only feature!', true);
+            return;
+        }
+        document.getElementById('helpModal').classList.add('show');
+    }
+
+    function closeHelp(event) {
+        if (!event || event.target.id === 'helpModal' || event.target.tagName === 'BUTTON') {
+            document.getElementById('helpModal').classList.remove('show');
+        }
+    }
+
+    function addPost() {
+        const file = document.getElementById('pImgFile').files[0];
+        const price = document.getElementById('pPrice').value;
+        const desc = document.getElementById('pDesc').value;
+        
+        if(!file || !price) {
+            showToast('Please select image and enter price', true);
+            return;
+        }
+        
+        const reader = new FileReader();
+        reader.onloadend = () => {
+            let posts = JSON.parse(localStorage.getItem('bagPosts')) || [];
+            posts.unshift({ 
+                price, 
+                desc, 
+                img: reader.result,
+                id: Date.now()
+            });
+            localStorage.setItem('bagPosts', JSON.stringify(posts));
+            
+            // Clear form
+            document.getElementById('pImgFile').value = '';
+            document.getElementById('pPrice').value = '';
+            document.getElementById('pDesc').value = '';
+            
+            loadPosts();
+            loadAdminManagePosts();
+            showToast(dict[currentLang].uploadSuccess);
+        };
+        reader.readAsDataURL(file);
+    }
+
+    function loadAdminManagePosts() {
+        const container = document.getElementById('adminProductManage');
+        const posts = JSON.parse(localStorage.getItem('bagPosts')) || [];
+        
+        if (posts.length === 0) {
+            container.innerHTML = '<p style="text-align: center; color: #95a5a6;">No posts to manage</p>';
+            return;
+        }
+        
+        container.innerHTML = posts.map((p, idx) => `
+            <div class="card" style="border:1px solid #eee; height:auto;">
+                <img src="${p.img}" style="height:100px; object-fit: cover;">
+                <div style="padding:10px;">
+                    <span style="font-size:13px; font-weight: bold; color: var(--primary);">Rs.${p.price}</span><br>
+                    <small style="color: #7f8c8d; display: block; margin: 5px 0;">${p.desc || 'No desc'}</small>
+                    <button class="del-btn" onclick="deletePost(${idx})">🗑️ Delete</button>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function deletePost(idx) {
+        if(confirm(dict[currentLang].deleteConfirm)) {
+            let posts = JSON.parse(localStorage.getItem('bagPosts')) || [];
+            posts.splice(idx, 1);
+            localStorage.setItem('bagPosts', JSON.stringify(posts));
+            loadPosts();
+            loadAdminManagePosts();
+            showToast('Post deleted');
+        }
+    }
+
+    function loadAdminData() {
+        const list = document.getElementById('allOrdersList');
+        const orders = JSON.parse(localStorage.getItem('bagOrders')) || [];
+        
+        if (orders.length === 0) {
+            list.innerHTML = '<p style="text-align: center; color: #95a5a6; padding: 20px;">No orders yet</p>';
+            return;
+        }
+        
+        // Sort by date descending
+        const sortedOrders = orders.sort((a, b) => new Date(b.date) - new Date(a.date));
+        
+        list.innerHTML = sortedOrders.map(o => `
+            <div class="order-history-item" style="font-size:13px; border-left-color: var(--success);">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                    <b style="color: var(--primary); font-size: 14px;">${o.customer}</b>
+                    <small style="color: #95a5a6;">${o.date}</small>
+                </div>
+                <div style="background: #f8f9fa; padding: 10px; border-radius: 8px; margin-bottom: 8px;">
+                    <strong>${o.desc || 'Unknown Item'}</strong> - <span style="color: var(--primary); font-weight: bold;">Rs.${o.price}</span>
+                </div>
+                <div style="color: #7f8c8d;">
+                    📞 <a href="tel:${o.phone}" class="phone-link" onclick="event.stopPropagation()">${o.phone}</a><br>
+                    📍 ${o.addr || 'No address provided'}
+                </div>
+            </div>
+        `).join('');
+    }
+</script>
+</body>
+</html>
